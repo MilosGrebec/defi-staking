@@ -8,9 +8,12 @@ import {StakingPool} from "../src/StakingPool.sol";
 import {StakeFaucet} from "../src/StakeFaucet.sol";
 
 contract DeployLocal is Script {
-    function run() external {
+    function run() external virtual {
+        _deploy(1 days);
+    }
+
+    function _deploy(uint256 duration) internal {
         uint256 rate = 0.01 ether;
-        uint256 duration = 1 days;
         uint256 budget = rate * duration;
 
         vm.startBroadcast();
